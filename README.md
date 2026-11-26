@@ -16,6 +16,32 @@ This runs, in order: Stage 1 ingestion, Stages 2-3 cleaning and attendance,
 Stage 4 warehouse, Stage 5 queries (Q1-Q10, CSVs in `analytics/results/`),
 Stage 6 data-quality checks (`dq_results` table), ERD and slides.
 
+## Live dashboard
+The interactive dashboard is a static file: `presentation/cfo_dashboard.html`
+(3D Cyber-Forensic Operations Center). The repo-root `index.html` redirects
+to it, so it works as the site homepage once deployed — no server code is
+needed to view it.
+
+### Run locally
+```powershell
+powershell -File serve.ps1
+```
+then open `http://localhost:8080/` (serves the dashboard and telemetry files).
+
+### Deploy
+- **GitHub Pages (recommended):** GitHub repo Settings > Pages >
+  Build and deployment > Source: **Deploy from a branch** > Branch: `main`,
+  Folder: `/ (root)` > Save. Live URL:
+  `https://raoraza12.github.io/Saylani-Hackthon-Cloud/`
+  (currently returns HTTP 404 — Pages is not enabled yet; verify the URL
+  after enabling it).
+- **Vercel:** import this repo and deploy it as a static site; the root
+  `index.html` redirect serves `presentation/cfo_dashboard.html`.
+
+Note: deploying the dashboard does **not** run the pipeline. The pipeline
+needs the `data/` dataset, which is git-ignored and not in the repo (see
+Setup above), so it can only run on a machine that has the dataset files.
+
 ## Stack decision
 Python 3 + pandas + SQLite. The case study explicitly allows SQLite if a team
 cannot run PostgreSQL, and SQLite avoids a setup failure overnight. SQL is kept
